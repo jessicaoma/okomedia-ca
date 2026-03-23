@@ -1,0 +1,290 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin-bottom: 1.25rem;
+}
+.tag span { display: block; width: 24px; height: 1px; background: var(--accent); }
+
+.h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.h2 em { font-style: italic; color: var(--accent); }
+
+.btnPrimary {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--black);
+  padding: 0.9rem 2.25rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  margin-top: 2rem;
+}
+.btnPrimary:hover { background: var(--white); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  padding: 12rem 4rem 5rem;
+  background: var(--off-black);
+  border-bottom: 0.5px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 40%, rgba(200,169,110,0.06) 0%, transparent 55%);
+}
+.h1 {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  position: relative;
+  z-index: 1;
+}
+.h1 em { font-style: italic; color: var(--accent); }
+.sub {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  max-width: 44ch;
+  margin-top: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── MISSION ── */
+.mission {
+  padding: 7rem 4rem;
+  background: var(--black);
+}
+.missionInner {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 6rem;
+  align-items: start;
+}
+.missionRight p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  margin-bottom: 1rem;
+}
+.missionStats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 0.5px solid var(--border);
+}
+.mStat {}
+.mStatN {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+.mStatL {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+/* ── TEAM ── */
+.team {
+  padding: 7rem 4rem;
+  background: var(--off-black);
+}
+.teamHeader { margin-bottom: 3.5rem; }
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.teamCard {
+  background: var(--dark);
+  border: 0.5px solid var(--border);
+  padding: 2.5rem;
+  transition: border-color 0.3s;
+}
+.teamCard:hover { border-color: var(--accent-mid); }
+.teamAvatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-bottom: 1.25rem;
+}
+.teamName {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+}
+.teamRole {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+.teamBio {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+.teamSkills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.teamSkill {
+  border: 0.5px solid var(--border);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.teamNote {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-style: italic;
+  text-align: center;
+  max-width: 56ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── PROCESS ── */
+.process {
+  padding: 7rem 4rem;
+  background: var(--dark);
+}
+.processInner {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 6rem;
+  align-items: start;
+}
+.processIntro {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+  max-width: 38ch;
+}
+.processSteps { padding-top: 0.5rem; }
+.step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 1.25rem;
+  padding: 1.75rem 0;
+  border-bottom: 0.5px solid var(--border);
+  transition: padding-left 0.3s;
+  cursor: default;
+}
+.step:first-child { border-top: 0.5px solid var(--border); }
+.step:hover { padding-left: 0.5rem; }
+.stepNum {
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  color: var(--accent);
+  padding-top: 0.1rem;
+}
+.stepTitle {
+  font-size: 1rem;
+  font-weight: 400;
+  margin-bottom: 0.4rem;
+}
+.stepDesc {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+
+/* ── TECH ── */
+.tech {
+  padding: 7rem 4rem;
+  background: var(--off-black);
+}
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 3rem;
+}
+.techCard {
+  background: var(--black);
+  padding: 2rem;
+  transition: background 0.3s;
+}
+.techCard:hover { background: var(--card-bg); }
+.techCat {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+}
+.techItem {
+  font-size: 0.88rem;
+  color: var(--muted);
+  padding: 0.5rem 0;
+  border-bottom: 0.5px solid var(--border);
+}
+.techItem:last-child { border-bottom: none; }
+
+/* ── CTA ── */
+.cta {
+  padding: 7rem 4rem;
+  text-align: center;
+  background: var(--black);
+  border-top: 0.5px solid var(--border);
+}
+.ctaH2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 2.5rem;
+}
+.ctaH2 em { font-style: italic; color: var(--accent); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero, .mission, .team, .process, .tech, .cta { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .missionInner, .processInner { grid-template-columns: 1fr; gap: 3rem; }
+  .teamGrid { grid-template-columns: 1fr; }
+  .techGrid { grid-template-columns: repeat(2, 1fr); }
+}

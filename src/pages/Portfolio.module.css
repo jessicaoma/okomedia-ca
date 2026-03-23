@@ -1,0 +1,132 @@
+.hero {
+  padding: 12rem 4rem 5rem;
+  background: var(--off-black);
+  border-bottom: 0.5px solid var(--border);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.tag span { display: block; width: 24px; height: 1px; background: var(--accent); }
+.h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+.h1 em { font-style: italic; color: var(--accent); }
+.sub { color: var(--muted); font-size: 1rem; margin-top: 1rem; max-width: 40ch; }
+
+.main { padding: 4rem; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+.filterBtn {
+  background: none;
+  border: 0.5px solid var(--border);
+  color: var(--muted);
+  padding: 0.5rem 1.2rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.filterBtn:hover { border-color: var(--accent-mid); color: var(--white); }
+.filterActive { border-color: var(--accent) !important; color: var(--accent) !important; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+.card {
+  background: var(--card-color, var(--dark));
+  aspect-ratio: 16/10;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  transition: transform 0.3s;
+}
+.cardFeatured {
+  grid-column: span 2;
+  aspect-ratio: 21/8;
+}
+.cardBg {
+  position: absolute;
+  inset: 0;
+  background: var(--card-color, var(--dark));
+  transition: transform 0.6s ease;
+}
+.card:hover .cardBg { transform: scale(1.04); }
+.playIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.playIcon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+  width: 0; height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 14px solid var(--accent);
+}
+.card:hover .playIcon { opacity: 1; }
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.88) 0%, transparent 55%);
+}
+.cardContent {
+  position: relative;
+  z-index: 2;
+  padding: 2rem 2.5rem;
+  width: 100%;
+  transform: translateY(6px);
+  transition: transform 0.4s ease;
+}
+.card:hover .cardContent { transform: translateY(0); }
+.cardType { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
+.cardTitle { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; }
+.cardFeatured .cardTitle { font-size: 2rem; }
+.cardClient { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+.vimeoLink { text-align: center; margin-top: 3rem; }
+.btnGhost {
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.btnGhost:hover { color: var(--accent); }
+
+@media (max-width: 768px) {
+  .hero, .main { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .grid { grid-template-columns: 1fr; }
+  .cardFeatured { grid-column: span 1; aspect-ratio: 16/10; }
+}
