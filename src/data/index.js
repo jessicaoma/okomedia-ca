@@ -228,9 +228,9 @@ export const testimonials = [
   {
     id: 3,
     quote: "Our YouTube channel went from 1,200 to 18,000 subscribers in eight months. They don't just film — they think about retention, format, and growth.",
-    name: 'Jake T.',
-    role: 'YouTube Creator · Tech & Finance Niche',
-    initials: 'JT',
+    name: 'Genevieve Marquis',
+    role: 'YouTube Creator · Lifestyle & Travel',
+    initials: 'GM',
   },
 ]
 
