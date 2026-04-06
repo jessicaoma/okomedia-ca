@@ -66,11 +66,27 @@
 
 .heroBg {
   position: absolute;
+  z-index: 0;
+  border: none;
+  pointer-events: none;
+  /* Cover the hero at any viewport size (16:9 video) */
+  width: 177.78vh; /* 16/9 × 100vh */
+  height: 56.25vw; /* 9/16 × 100vw */
+  min-width: 100%;
+  min-height: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.heroOverlay {
+  position: absolute;
   inset: 0;
   z-index: 0;
   background:
     radial-gradient(ellipse at 60% 50%, rgba(200,169,110,0.07) 0%, transparent 60%),
-    radial-gradient(ellipse at 10% 80%, rgba(200,169,110,0.04) 0%, transparent 50%);
+    radial-gradient(ellipse at 10% 80%, rgba(200,169,110,0.04) 0%, transparent 50%),
+    linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.45) 100%);
 }
 
 .heroGrid {
@@ -180,6 +196,9 @@
   transform: rotate(180deg);
 }
 
+/* ── REEL VIDEO ── */
+/* removed — video is now the hero background */
+
 /* ── CLIENTS ── */
 .clientsStrip {
   border-top: 0.5px solid var(--border);
@@ -280,6 +299,7 @@
   justify-content: center;
   position: relative;
   overflow: hidden;
+  cursor: pointer;
 }
 .reelBox::before {
   content: '';

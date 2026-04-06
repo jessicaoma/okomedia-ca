@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { services, testimonials, faqs } from '../data'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import { useLang } from '../context/LanguageContext'
+import { translations } from '../i18n'
+import VideoModal from '../components/VideoModal'
 import styles from './Home.module.css'
 
 /* ── Section tag ── */
@@ -10,13 +13,13 @@ function Tag({ children }) {
 }
 
 /* ── Service card ── */
-function ServiceCard({ s }) {
+function ServiceCard({ s, enquireLabel }) {
   return (
     <div className={styles.serviceCard}>
       <div className={styles.serviceNum}>{s.num}</div>
       <div className={styles.serviceTitle}>{s.title}</div>
       <p className={styles.serviceDesc}>{s.desc}</p>
-      <Link to="/contact" className={styles.serviceLink}>Enquire →</Link>
+      <Link to="/contact" className={styles.serviceLink}>{enquireLabel}</Link>
     </div>
   )
 }
@@ -55,40 +58,60 @@ export default function Home() {
   const aboutRef = useScrollReveal()
   const servicesRef = useScrollReveal()
   const testimonialsRef = useScrollReveal()
+  const [reelOpen, setReelOpen] = useState(false)
+  const { lang } = useLang()
+  const tr = translations[lang]
+  const t = tr.home
+  const td = tr.data
+
+  // Merge translated text into data items
+  const localizedServices = services.map((s, i) => ({
+    ...s,
+    title: td.services[i]?.title ?? s.title,
+    desc:  td.services[i]?.desc  ?? s.desc,
+  }))
+  const localizedTestimonials = testimonials.map((item, i) => ({
+    ...item,
+    quote: td.testimonials[i]?.quote ?? item.quote,
+  }))
+  const localizedFaqs = td.faqs
 
   return (
     <>
       {/* ── HERO ── */}
       <section className={styles.hero}>
-        <div className={styles.heroBg} />
+        <iframe
+          src="https://player.vimeo.com/video/1180497877?h=6f7263bb54&autoplay=1&loop=1&muted=1&background=1&title=0&byline=0&portrait=0"
+          className={styles.heroBg}
+          allow="autoplay; fullscreen"
+          frameBorder="0"
+        />
+        <div className={styles.heroOverlay} />
         <div className={styles.heroGrid} />
         <div className={styles.heroContent}>
-          <div className={styles.heroTag}>Montréal — Canada — Est. 2019</div>
+          <div className={styles.heroTag}>{t.heroTag}</div>
           <h1 className={styles.heroH1}>
-            Stories told<br />through <em>cinema.</em>
+            {t.heroH1[0]}<br />{t.heroH1[1]}<em>{t.heroH1[2]}</em>
           </h1>
-          <p className={styles.heroSub}>
-            Oko Media is a bilingual video production studio crafting films that move people —
-            for brands, creators, and causes across Canada.
-          </p>
+          <p className={styles.heroSub}>{t.heroSub}</p>
           <div className={styles.heroActions}>
-            <Link to="/contact" className={styles.btnPrimary}>Start your project</Link>
+            <Link to="/contact" className={styles.btnPrimary}>{t.heroCta1}</Link>
             <Link to="/portfolio" className={styles.btnGhost}>
-              See our work <Arrow />
+              {t.heroCta2} <Arrow />
             </Link>
           </div>
         </div>
         <div className={styles.heroStats}>
-          <Stat n="150+" label="Projects delivered" />
-          <Stat n="EN/FR" label="Bilingual studio" />
-          <Stat n="6 yrs" label="In production" />
+          <Stat n={t.stat1.n} label={t.stat1.label} />
+          <Stat n={t.stat2.n} label={t.stat2.label} />
+          <Stat n={t.stat3.n} label={t.stat3.label} />
         </div>
         <div className={styles.heroScroll}>Scroll</div>
       </section>
 
       {/* ── CLIENTS STRIP ── */}
       <div className={styles.clientsStrip}>
-        <span className={styles.clientsLabel}>Trusted by</span>
+        <span className={styles.clientsLabel}>{t.clientsLabel}</span>
         <div className={styles.clientsDivider} />
         <div className={styles.clientsRow}>
           {["Ol' Sweet Pastry", 'Creative Studios MTL', 'Montréal Arts Council',
@@ -102,22 +125,32 @@ export default function Home() {
       <section className={styles.about} ref={aboutRef}>
         <div className={styles.aboutInner}>
           <div className={styles.aboutLeft}>
-            <Tag>Who we are</Tag>
-            <h2 className={styles.sectionH2}>A creative studio<br />built by <em>filmmakers.</em></h2>
+            <Tag>{t.aboutTag}</Tag>
+            <h2 className={styles.sectionH2}>
+              {t.aboutH2[0]}<br />{t.aboutH2[1]}<em>{t.aboutH2[2]}</em>
+            </h2>
             <div className={styles.aboutBody}>
-              <p>Oko Media was founded by Jose and Jessica — a filmmaker and a creative producer — with one conviction: a well-made video is the most powerful tool a brand has. We didn't start as an agency. We started as artists.</p>
-              <p>Based in Montréal, we work in English and French, serving clients across Québec and Canada — from first-time founders to established companies redefining their brand.</p>
+              <p>{t.aboutP1}</p>
+              <p>{t.aboutP2}</p>
             </div>
             <div className={styles.badges}>
-              {['Bilingual EN / FR', 'Montréal-based', 'Cinema cameras', 'Full post-production'].map(b => (
-                <span key={b} className={`${styles.badge} ${b === 'Bilingual EN / FR' ? styles.badgeGold : ''}`}>{b}</span>
+              {t.badges.map((b, i) => (
+                <span key={b} className={`${styles.badge} ${i === 0 ? styles.badgeGold : ''}`}>{b}</span>
               ))}
             </div>
           </div>
           <div className={styles.aboutRight}>
-            <div className={styles.reelBox}>
+            <div
+              className={styles.reelBox}
+              style={{ backgroundImage: 'url(/images/portfolio/elysia-campbell.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+              onClick={() => setReelOpen(true)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={e => e.key === 'Enter' && setReelOpen(true)}
+              aria-label={t.reelCaption}
+            >
               <div className={styles.playBtn} />
-              <p className={styles.reelCaption}>Watch our 2024 reel</p>
+              <p className={styles.reelCaption}>{t.reelCaption}</p>
             </div>
           </div>
         </div>
@@ -127,49 +160,60 @@ export default function Home() {
       <section className={styles.services} ref={servicesRef}>
         <div className={styles.servicesHeader}>
           <div>
-            <Tag>What we do</Tag>
-            <h2 className={styles.sectionH2}>Six ways we can<br />work <em>together.</em></h2>
+            <Tag>{t.servicesTag}</Tag>
+            <h2 className={styles.sectionH2}>
+              {t.servicesH2[0]}<br />{t.servicesH2[1]}<em>{t.servicesH2[2]}</em>
+            </h2>
           </div>
-          <Link to="/contact" className={styles.btnPrimary}>Get a quote</Link>
+          <Link to="/contact" className={styles.btnPrimary}>{t.servicesQuoteCta}</Link>
         </div>
         <div className={styles.servicesGrid}>
-          {services.map(s => <ServiceCard key={s.id} s={s} />)}
+          {localizedServices.map(s => (
+            <ServiceCard key={s.id} s={s} enquireLabel={t.enquire} />
+          ))}
         </div>
       </section>
 
       {/* ── BILINGUAL BAND ── */}
       <div className={styles.bilingualBand}>
-        <h2>The only Canadian studio that tells your story in <em>both official languages</em> — from day one.</h2>
-        <p>We work natively in English and French, giving your brand access to every market in Québec, Canada, and the Francophone world.</p>
-        <Link to="/contact" className={styles.btnDark}>Let's talk bilingual</Link>
+        <h2>{t.bilingualH2}</h2>
+        <p>{t.bilingualP}</p>
+        <Link to="/contact" className={styles.btnDark}>{t.bilingualCta}</Link>
       </div>
 
       {/* ── TESTIMONIALS ── */}
       <section className={styles.testimonials} ref={testimonialsRef}>
-        <Tag>Client voices</Tag>
-        <h2 className={styles.sectionH2}>What our clients <em>say.</em></h2>
+        <Tag>{t.testimonialsTag}</Tag>
+        <h2 className={styles.sectionH2}>{t.testimonialsH2[0]}<em>{t.testimonialsH2[1]}</em></h2>
         <div className={styles.testimonialsGrid}>
-          {testimonials.map(t => <Testimonial key={t.id} t={t} />)}
+          {localizedTestimonials.map(item => <Testimonial key={item.id} t={item} />)}
         </div>
       </section>
 
       {/* ── FAQ ── */}
       <section className={styles.faq}>
         <div className={styles.faqHeader}>
-          <Tag>FAQ</Tag>
-          <h2 className={styles.sectionH2}>Common <em>questions.</em></h2>
+          <Tag>{t.faqTag}</Tag>
+          <h2 className={styles.sectionH2}>{t.faqH2[0]}<em>{t.faqH2[1]}</em></h2>
         </div>
         <div className={styles.faqList}>
-          {faqs.map((f, i) => <FaqItem key={i} faq={f} />)}
+          {localizedFaqs.map((f, i) => <FaqItem key={i} faq={f} />)}
         </div>
       </section>
 
       {/* ── CTA BAND ── */}
       <section className={styles.ctaBand}>
-        <h2 className={styles.ctaH2}>Ready to make something <em>great?</em></h2>
-        <p>Tell us about your project and we'll respond within 24 hours — in English or French.</p>
-        <Link to="/contact" className={styles.btnPrimary}>Start a conversation</Link>
+        <h2 className={styles.ctaH2}>{t.ctaH2[0]}<em>{t.ctaH2[1]}</em></h2>
+        <p>{t.ctaP}</p>
+        <Link to="/contact" className={styles.btnPrimary}>{t.ctaCta}</Link>
       </section>
+      {/* ── REEL MODAL ── */}
+      {reelOpen && (
+        <VideoModal
+          item={{ title: t.reelCaption, type: 'Reel', year: '2024', client: 'Oko Media', videoUrl: 'https://vimeo.com/1180497877/6f7263bb54' }}
+          onClose={() => setReelOpen(false)}
+        />
+      )}
     </>
   )
 }
@@ -190,3 +234,4 @@ function Arrow() {
     </svg>
   )
 }
+

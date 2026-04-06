@@ -1,0 +1,291 @@
+/* ── Shared tokens ───────────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin-bottom: 1.25rem;
+}
+.tag span { display: block; width: 24px; height: 1px; background: var(--accent); }
+
+.h1 {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.h1 em { font-style: italic; color: var(--accent); }
+
+.h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.h2 em { font-style: italic; color: var(--accent); }
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btnPrimary {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--black);
+  padding: 0.85rem 2rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  margin-top: 2rem;
+}
+.btnPrimary:hover { background: var(--white); transform: translateY(-1px); }
+
+.btnDark {
+  display: inline-block;
+  margin-top: 2rem;
+  background: var(--black);
+  color: var(--accent);
+  padding: 0.9rem 2.25rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+.btnDark:hover { background: var(--off-black); }
+
+/* ── Hero ────────────────────────────────────────────────── */
+.hero {
+  padding: 12rem 4rem 5rem;
+  background: var(--off-black);
+  border-bottom: 0.5px solid var(--border);
+}
+.sub {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-top: 1rem;
+  max-width: 56ch;
+}
+
+/* ── Phases ──────────────────────────────────────────────── */
+.phases {
+  padding: 7rem 4rem;
+  background: var(--black);
+}
+.phasesHeader {
+  max-width: 52ch;
+  margin-bottom: 4rem;
+}
+.phasesIntro {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-top: 1.5rem;
+}
+.phaseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 0.5px solid var(--border);
+}
+.phaseCard {
+  background: var(--black);
+  padding: 3rem;
+}
+.phaseCard:nth-child(odd) { background: var(--off-black); }
+.phaseNum {
+  font-family: var(--serif);
+  font-size: 0.82rem;
+  color: var(--accent);
+  opacity: 0.6;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.25rem;
+}
+.phaseTitle {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+  color: var(--white);
+}
+.phaseDesc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+.phaseList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.phaseList li {
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 0.35rem 0;
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.phaseList li::before { content: '—'; color: var(--accent); flex-shrink: 0; }
+
+/* ── Tech stack ───────────────────────────────────────────── */
+.tech {
+  padding: 7rem 4rem;
+  background: var(--dark);
+}
+.techInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.techBody {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-top: 1.5rem;
+  max-width: 42ch;
+}
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+.techChip {
+  background: var(--off-black);
+  border: 0.5px solid var(--border);
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  color: var(--white);
+  letter-spacing: 0.04em;
+  text-align: center;
+  transition: border-color 0.3s, color 0.3s;
+}
+.techChip:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── Packages ────────────────────────────────────────────── */
+.packages {
+  padding: 7rem 4rem;
+  background: var(--off-black);
+}
+.packagesHeader {
+  max-width: 52ch;
+  margin-bottom: 4rem;
+}
+.packageGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 0.5px solid var(--border);
+}
+.packageCard {
+  background: var(--off-black);
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.packageCard:nth-child(2) { background: var(--black); }
+.packageName {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.packagePrice {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  line-height: 1.1;
+}
+.packagePrice span {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: var(--sans);
+}
+.packageDesc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 0.5px solid var(--border);
+}
+.packageList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  margin-bottom: 1.5rem;
+}
+.packageList li {
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 0.35rem 0;
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.packageList li::before { content: '—'; color: var(--accent); flex-shrink: 0; }
+.packageTimeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  margin-bottom: 1.5rem;
+  border-top: 0.5px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.packageTimeline span:last-child {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  color: var(--white);
+}
+
+/* ── CTA ─────────────────────────────────────────────────── */
+.cta {
+  background: var(--accent);
+  padding: 5rem 4rem;
+  text-align: center;
+}
+.ctaH2 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--black);
+  font-weight: 400;
+  line-height: 1.2;
+  max-width: 46ch;
+  margin: 0 auto;
+}
+.ctaH2 em { font-style: italic; }
+.ctaP {
+  margin: 1rem auto 0;
+  color: rgba(10, 10, 10, 0.65);
+  font-size: 0.95rem;
+  max-width: 52ch;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero { padding: 8rem 2rem 4rem; }
+  .phases, .tech, .packages { padding: 5rem 2rem; }
+  .phaseGrid { grid-template-columns: 1fr; }
+  .techInner { grid-template-columns: 1fr; gap: 3rem; }
+  .techGrid { grid-template-columns: repeat(2, 1fr); }
+  .packageGrid { grid-template-columns: 1fr; }
+  .cta { padding: 4rem 2rem; }
+}

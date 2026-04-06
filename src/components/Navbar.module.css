@@ -19,15 +19,16 @@
 }
 
 .logo {
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--white);
-  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
   transition: opacity 0.2s;
 }
 .logo:hover { opacity: 0.8; }
-.logo span { color: var(--accent); }
+.logoImg {
+  height: 32px;
+  width: auto;
+  display: block;
+}
 
 .links {
   display: flex;
@@ -59,6 +60,41 @@
 .link:hover::after { width: 100%; }
 .active { color: var(--white); }
 .active::after { width: 100%; }
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.langSwitch {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.langBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  padding: 0;
+}
+.langBtn:hover { color: var(--white); }
+
+.langActive {
+  color: var(--accent) !important;
+}
+
+.langDivider {
+  color: var(--border);
+  font-size: 0.7rem;
+}
 
 .cta {
   background: transparent;
@@ -138,6 +174,30 @@
 }
 .mobileCta:hover { background: var(--accent); color: var(--black); }
 
+.mobileLangSwitch {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.mobileLangBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  padding: 0;
+}
+.mobileLangBtn:hover { color: var(--white); }
+
+.mobileLangActive {
+  color: var(--accent) !important;
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
@@ -145,6 +205,6 @@
 
 @media (max-width: 768px) {
   .nav { padding: 1.25rem 1.5rem; }
-  .links, .cta { display: none; }
+  .links, .navRight { display: none; }
   .burger { display: flex; }
 }

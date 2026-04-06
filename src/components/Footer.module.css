@@ -79,13 +79,20 @@
   border-top: 0.5px solid var(--border);
 }
 
+.copyBlock { display: flex; flex-direction: column; gap: 0.2rem; }
 .copy { font-size: 0.78rem; color: var(--muted); }
+.madeBy { font-size: 0.75rem; color: var(--muted); opacity: 0.65; }
 
 .lang { display: flex; gap: 1rem; }
 .langLink {
   font-size: 0.78rem;
   color: var(--muted);
   transition: color 0.3s;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  letter-spacing: 0.05em;
 }
 .langLink:hover { color: var(--accent); }
 .langActive { color: var(--accent); }

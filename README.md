@@ -1,4 +1,4 @@
-# Oko Media — React + Vite Website
+npm# Oko Media — React + Vite Website
 
 A production-ready website for **Oko Media**, a bilingual video production studio in Montréal, Canada.
 
@@ -75,15 +75,15 @@ npm run preview
 
 - `.ca` domain signals Canadian relevance
 - Location keywords (Montréal, Québec, Canada) in page titles and headings
-- Bilingual EN/FR language toggle in footer
+- Trilingual EN/SP/FR language toggle in footer
 - Structured contact form with service + budget qualifiers
 - FAQ section with natural-language keyword coverage
 
 ## Design System
 
 | Token            | Value                    |
-|-----------------|--------------------------|
-| `--accent`       | `#C8A96E` (gold)         |
+|------------------|--------------------------|
+| `--accent`       | `#ebd1a0` (gold)         |
 | `--serif`        | Playfair Display          |
 | `--sans`         | DM Sans                  |
 | Background       | `#0A0A0A` dark           |
@@ -94,3 +94,59 @@ npm run preview
 All site content lives in `src/data/index.js` — update services, portfolio items, testimonials, FAQs, and process steps there without touching component files.
 
 To connect the contact form to a backend, replace the `handleSubmit` function in `src/pages/Contact.jsx` with a `fetch()` or Axios call to your API endpoint or form service (e.g. Formspree, EmailJS, or your own API).
+
+
+---
+
+## Video Modal (Portfolio)
+
+Each portfolio item in `src/data/index.js` has a `videoUrl` field that accepts:
+
+| Platform | Format |
+|---------|--------|
+| YouTube | `https://www.youtube.com/watch?v=VIDEO_ID` |
+| YouTube short | `https://youtu.be/VIDEO_ID` |
+| Vimeo | `https://vimeo.com/VIDEO_ID` |
+
+Set `videoUrl: null` to hide the play button for items not yet ready.
+
+The modal auto-detects the platform and builds the correct embed URL with autoplay. Close with the × button, the close link, or the **Escape** key.
+
+---
+
+## Email Setup (Contact Form)
+
+The contact form uses **[EmailJS](https://www.emailjs.com)** — no backend required, works directly from the browser. Free tier: 200 emails/month.
+
+### Quick setup (5 minutes)
+
+1. **Create account** → [emailjs.com](https://www.emailjs.com)
+2. **Add Email Service** → Dashboard → Email Services → Add New Service (Gmail / Outlook / SMTP)
+3. **Create Template** → Dashboard → Email Templates → Create New Template
+
+   Use these variables in your template body:
+   ```
+   From: {{from_name}} <{{reply_to}}>
+   Company: {{company}}
+   Service: {{service}}
+   Budget: {{budget}}
+   Language: {{language}}
+
+   {{message}}
+   ```
+   Set **Reply To** → `{{reply_to}}`
+
+4. **Copy your IDs** into `src/lib/emailjs.js`:
+   ```js
+   SERVICE_ID:  'service_abc123',
+   TEMPLATE_ID: 'template_xyz789',
+   PUBLIC_KEY:  'your_public_key',
+   ```
+
+5. **(Recommended)** Use a `.env` file instead:
+   ```
+   VITE_EMAILJS_SERVICE_ID=service_abc123
+   VITE_EMAILJS_TEMPLATE_ID=template_xyz789
+   VITE_EMAILJS_PUBLIC_KEY=your_public_key
+   ```
+   Then update `src/lib/emailjs.js` to use `import.meta.env.VITE_EMAILJS_*`.

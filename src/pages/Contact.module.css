@@ -11,6 +11,7 @@
 }
 .tag span { display: block; width: 24px; height: 1px; background: var(--accent); }
 
+/* ── HERO ── */
 .hero {
   padding: 12rem 4rem 5rem;
   background: var(--off-black);
@@ -43,15 +44,15 @@
   z-index: 1;
 }
 
+/* ── MAIN GRID ── */
 .main {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 0;
   border-bottom: 0.5px solid var(--border);
   min-height: 80vh;
 }
 
-/* ── INFO ── */
+/* ── INFO COLUMN ── */
 .info {
   padding: 4rem;
   background: var(--dark);
@@ -82,43 +83,40 @@ a.infoValue:hover { color: var(--accent); }
   color: var(--white);
   line-height: 1;
 }
-.socialLinks {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+.langBadges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.langBadge {
+  border: 0.5px solid var(--accent-mid);
+  color: var(--accent);
+  background: var(--accent-dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
 }
-.socialLink {
-  font-size: 0.88rem;
-  color: var(--muted);
-  transition: color 0.3s;
-}
+.socialLinks { display: flex; flex-direction: column; gap: 0.4rem; }
+.socialLink { font-size: 0.88rem; color: var(--muted); transition: color 0.3s; }
 .socialLink:hover { color: var(--accent); }
 
-/* ── FORM ── */
+/* ── FORM COLUMN ── */
 .formWrap {
   padding: 4rem;
   background: var(--black);
 }
-
 .form {
   display: flex;
   flex-direction: column;
-  gap: 0;
   max-width: 680px;
 }
-
 .formRow {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
-
 .fieldGroup {
   display: flex;
   flex-direction: column;
   margin-bottom: 1.25rem;
 }
-
 .fieldLabel {
   font-size: 0.7rem;
   letter-spacing: 0.12em;
@@ -126,7 +124,6 @@ a.infoValue:hover { color: var(--accent); }
   color: var(--muted);
   margin-bottom: 0.5rem;
 }
-
 .input,
 .select,
 .textarea {
@@ -142,15 +139,27 @@ a.infoValue:hover { color: var(--accent); }
   appearance: none;
   width: 100%;
 }
-.input:focus, .select:focus, .textarea:focus {
-  border-color: var(--accent);
-}
-.input::placeholder, .textarea::placeholder {
-  color: rgba(250,250,248,0.2);
-}
+.input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+.input::placeholder, .textarea::placeholder { color: rgba(250,250,248,0.2); }
 .textarea { resize: vertical; }
 .select { cursor: pointer; }
 
+/* ── ERROR MESSAGE ── */
+.errorMsg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  background: rgba(200, 60, 60, 0.08);
+  border: 0.5px solid rgba(200, 60, 60, 0.3);
+  color: #f08080;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+}
+.errorMsg svg { flex-shrink: 0; margin-top: 2px; }
+
+/* ── SUBMIT BUTTON ── */
 .btnSubmit {
   background: var(--accent);
   color: var(--black);
@@ -163,12 +172,36 @@ a.infoValue:hover { color: var(--accent); }
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.3s;
-  margin-top: 0.5rem;
   width: 100%;
 }
-.btnSubmit:hover { background: var(--white); }
+.btnSubmit:hover:not(:disabled) { background: var(--white); }
+.btnSubmit:disabled { opacity: 0.6; cursor: not-allowed; }
 
-/* ── THANK YOU ── */
+.sendingWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(10,10,10,0.3);
+  border-top-color: var(--black);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.formNote {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+/* ── SUCCESS STATE ── */
 .thankYou {
   display: flex;
   flex-direction: column;
@@ -187,7 +220,6 @@ a.infoValue:hover { color: var(--accent); }
   align-items: center;
   justify-content: center;
   color: var(--accent);
-  font-size: 1.25rem;
   margin-bottom: 0.5rem;
 }
 .thankYouH2 {
@@ -218,10 +250,7 @@ a.infoValue:hover { color: var(--accent); }
 .btnPrimary:hover { background: var(--white); }
 
 /* ── FAQ MINI ── */
-.faqMini {
-  padding: 6rem 4rem;
-  background: var(--off-black);
-}
+.faqMini { padding: 6rem 4rem; background: var(--off-black); }
 .faqTitle {
   font-family: var(--serif);
   font-size: clamp(1.5rem, 2.5vw, 2rem);
@@ -240,26 +269,20 @@ a.infoValue:hover { color: var(--accent); }
   transition: border-color 0.3s;
 }
 .faqItem:hover { border-color: var(--accent-mid); }
-.faqQ {
-  font-size: 0.95rem;
-  font-weight: 400;
-  margin-bottom: 0.75rem;
-}
-.faqA {
-  font-size: 0.87rem;
-  color: var(--muted);
-  line-height: 1.75;
-}
+.faqQ { font-size: 0.95rem; font-weight: 400; margin-bottom: 0.75rem; }
+.faqA { font-size: 0.87rem; color: var(--muted); line-height: 1.75; }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* ── RESPONSIVE ── */
 @media (max-width: 900px) {
-  .hero, .info, .formWrap, .faqMini { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .hero, .faqMini { padding-left: 1.5rem; padding-right: 1.5rem; }
   .main { grid-template-columns: 1fr; }
-  .info { border-right: none; border-bottom: 0.5px solid var(--border); }
+  .info { border-right: none; border-bottom: 0.5px solid var(--border); padding: 3rem 1.5rem; }
+  .formWrap { padding: 3rem 1.5rem; }
   .faqGrid { grid-template-columns: 1fr; }
   .formRow { grid-template-columns: 1fr; }
 }
