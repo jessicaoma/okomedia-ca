@@ -1,6 +1,6 @@
-npm# Oko Media — React + Vite Website
+# Oko Media — React + Vite Website
 
-A production-ready website for **Oko Media**, a bilingual video production studio in Montréal, Canada.
+A production-ready website for **Oko Media**, a trilingual (EN/ES/FR) video production studio in Montréal, Canada.
 
 ## Tech Stack
 
@@ -8,93 +8,155 @@ A production-ready website for **Oko Media**, a bilingual video production studi
 - **Vite 5** — Build tool & dev server
 - **React Router DOM v6** — Client-side routing
 - **CSS Modules** — Scoped component styles
+- **EmailJS** — Contact form delivery
 - No UI library dependencies — fully custom design
 
 ## Project Structure
 
 ```
-okomedia/
-├── index.html                  # HTML entry point
-├── vite.config.js              # Vite configuration
+okomedia-ca/
+├── index.html                      # HTML entry point
+├── vite.config.js                  # Vite configuration
 ├── package.json
+├── .eslintrc.cjs                   # ESLint config
+│
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   ├── reel.mp4                    # 2024 showreel (Vimeo-hosted, see Home.jsx)
+│   └── images/
+│       ├── OKOMEDIA.svg            # Navbar logo
+│       ├── oko.svg
+│       └── portfolio/              # Project thumbnail images
+│           ├── jose.jpg            # Team photo — Jose Portillo
+│           ├── jessica.jpg         # Team photo — Jessica Omana
+│           ├── elysia-campbell.jpg # Reel thumbnail on Home page
+│           ├── tacos-express.jpg
+│           ├── olsweet-1.jpg
+│           ├── olsweet-2.jpg
+│           ├── manuela-gomez.jpg
+│           ├── mega-bowl.jpg
+│           ├── levanta.jpg
+│           ├── geno-marquis.png
+│           ├── geno-marquis-2.jpg
+│           ├── grecia.jpg
+│           ├── voila-delicioso.png
+│           ├── svetlana-eugene.jpg
+│           ├── paris-anthony.jpg
+│           ├── valeria-juan.jpg
+│           └── the-mollers.jpg
+│
 └── src/
-    ├── main.jsx                # React entry point
-    ├── App.jsx                 # Root with Router + layout
-    ├── index.css               # Global CSS variables & reset
+    ├── main.jsx                    # React entry point
+    ├── App.jsx                     # Root with Router + layout
+    ├── index.css                   # Global CSS variables & reset
+    │
+    ├── context/
+    │   └── LanguageContext.jsx     # EN/ES/FR language state & useLang hook
+    │
+    ├── i18n/
+    │   ├── index.js                # Re-exports translations object
+    │   ├── en.js                   # English translations
+    │   ├── es.js                   # Spanish translations
+    │   └── fr.js                   # French translations
+    │
     ├── data/
-    │   └── index.js            # Shared content data
+    │   └── index.js                # Portfolio items, services, testimonials, FAQs, process steps
+    │
+    ├── lib/
+    │   └── emailjs.js              # EmailJS config & template param builder
+    │
     ├── hooks/
-    │   └── useScrollReveal.js  # IntersectionObserver hook
+    │   └── useScrollReveal.js      # IntersectionObserver scroll-reveal hook
+    │
     ├── components/
-    │   ├── Navbar.jsx          # Fixed nav with mobile menu
+    │   ├── Navbar.jsx              # Fixed nav with OKOMEDIA.svg logo & mobile menu
     │   ├── Navbar.module.css
-    │   ├── Footer.jsx
-    │   └── Footer.module.css
+    │   ├── Footer.jsx              # Footer with real Instagram & Vimeo links
+    │   ├── Footer.module.css
+    │   ├── VideoModal.jsx          # Full-screen modal for YouTube, Vimeo & local video
+    │   └── VideoModal.module.css
+    │
     └── pages/
-        ├── Home.jsx            # Landing page (hero, services, testimonials, FAQ)
+        ├── Home.jsx                # Landing page — Vimeo hero BG, reel modal, services, FAQ
         ├── Home.module.css
-        ├── About.jsx           # Team, process, equipment
+        ├── About.jsx               # Team (with photos & Instagram link), process, tech stack
         ├── About.module.css
-        ├── Services.jsx        # Full service breakdown with pricing
+        ├── Services.jsx            # 6 services with deliverables, timelines & pricing
         ├── Services.module.css
-        ├── Portfolio.jsx       # Filterable work grid
+        ├── Portfolio.jsx           # Filterable project grid with VideoModal integration
         ├── Portfolio.module.css
-        ├── Contact.jsx         # Contact form with state + thank you screen
+        ├── WebBuilding.jsx         # Website building service page
+        ├── WebBuilding.module.css
+        ├── Contact.jsx             # Contact form (EmailJS) with social links
         └── Contact.module.css
 ```
 
-## Pages
+## Pages & Routes
 
-| Route        | Component       | Description                                 |
-|-------------|----------------|---------------------------------------------|
-| `/`          | `Home`          | Full landing page                            |
-| `/about`     | `About`         | Team, mission, process, tech stack           |
-| `/services`  | `Services`      | All 6 services with deliverables & pricing  |
-| `/portfolio` | `Portfolio`     | Filterable project grid                      |
-| `/contact`   | `Contact`       | Form with budget/language selectors          |
+| Route          | Component      | Description                                          |
+|----------------|----------------|------------------------------------------------------|
+| `/`            | `Home`         | Full landing page with Vimeo background reel         |
+| `/about`       | `About`        | Team photos, mission, process, tech stack            |
+| `/services`    | `Services`     | All 6 services with deliverables & pricing           |
+| `/portfolio`   | `Portfolio`    | Filterable project grid with video playback          |
+| `/web`         | `WebBuilding`  | Website building service — packages & process        |
+| `/contact`     | `Contact`      | EmailJS form with budget/language selectors          |
 
 ## Getting Started
 
 ```bash
 # 1. Install dependencies
-npm install
+yarn install        # or: npm install
 
 # 2. Start dev server
-npm run dev
+yarn dev            # or: npm run dev
 
 # 3. Build for production
-npm run build
+yarn build          # or: npm run build
 
 # 4. Preview production build
-npm run preview
+yarn preview        # or: npm run preview
 ```
 
-## SEO Highlights
+## Internationalisation
 
-- `.ca` domain signals Canadian relevance
-- Location keywords (Montréal, Québec, Canada) in page titles and headings
-- Trilingual EN/SP/FR language toggle in footer
-- Structured contact form with service + budget qualifiers
-- FAQ section with natural-language keyword coverage
+All user-facing text is driven by `src/i18n/{en,es,fr}.js`. Each file exports a single object keyed by section (`nav`, `home`, `about`, `services`, `portfolio`, `contact`, `data`). The active language is set via `LanguageContext` and read with the `useLang()` hook.
+
+To add a new language, duplicate one of the translation files, translate the values, and register it in `src/i18n/index.js`.
+
+## Content Updates
+
+| What to change          | Where                        |
+|-------------------------|------------------------------|
+| Portfolio projects       | `src/data/index.js`          |
+| Services list            | `src/data/index.js`          |
+| Testimonials             | `src/data/index.js`          |
+| FAQs                     | `src/data/index.js`          |
+| All page text (EN)       | `src/i18n/en.js`             |
+| All page text (ES)       | `src/i18n/es.js`             |
+| All page text (FR)       | `src/i18n/fr.js`             |
+| Navbar logo              | `public/images/OKOMEDIA.svg` |
+| Team photos              | `public/images/portfolio/`   |
+| Reel video               | Vimeo URL in `src/pages/Home.jsx` |
+
+## Social & Contact
+
+| Platform  | URL                                          |
+|-----------|----------------------------------------------|
+| Instagram | https://www.instagram.com/okomedia.ca        |
+| Vimeo     | https://vimeo.com/okomedia                   |
+| Email     | info@okomedia.ca                             |
+| Phone     | +1 438 722 7041                              |
 
 ## Design System
 
-| Token            | Value                    |
-|------------------|--------------------------|
-| `--accent`       | `#ebd1a0` (gold)         |
-| `--serif`        | Playfair Display          |
-| `--sans`         | DM Sans                  |
-| Background       | `#0A0A0A` dark           |
-| Border           | `rgba(255,255,255,0.08)` |
-
-## Customization
-
-All site content lives in `src/data/index.js` — update services, portfolio items, testimonials, FAQs, and process steps there without touching component files.
-
-To connect the contact form to a backend, replace the `handleSubmit` function in `src/pages/Contact.jsx` with a `fetch()` or Axios call to your API endpoint or form service (e.g. Formspree, EmailJS, or your own API).
-
+| Token            | Value                     |
+|------------------|---------------------------|
+| `--accent`       | `#ebd1a0` (gold)          |
+| `--serif`        | Playfair Display           |
+| `--sans`         | DM Sans                   |
+| Background       | `#0A0A0A` dark            |
+| Border           | `rgba(255,255,255,0.08)`  |
 
 ---
 
